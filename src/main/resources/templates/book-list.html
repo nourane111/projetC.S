@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Liste des Livres</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" 
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-4">
+	<div th:replace="fragments/navbar :: navbar"></div>
+
+    <h1 class="mb-4 text-center">📚 Liste des Livres</h1>
+	<form th:action="@{/books/search}" method="get" class="d-flex mb-3">
+	    <input type="text" name="keyword" class="form-control me-2" placeholder="Rechercher un livre...">
+	    <button type="submit" class="btn btn-primary">Rechercher</button>
+	</form>
+
+    <!-- Message de succès -->
+    <div th:if="${successMessage}" class="alert alert-success text-center" role="alert">
+        <p th:text="${successMessage}"></p>
+    </div>
+
+    <!-- Tableau stylé -->
+    <table class="table table-striped table-hover table-bordered shadow-sm">
+        <thead class="table-dark">
+            <tr>
+                <th>ID</th>
+                <th>Titre</th>
+                <th>Auteur</th>
+                <th>Stock</th>
+                <th class="text-center">Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr th:each="book : ${books}">
+                <td th:text="${book.id}"></td>
+                <td th:text="${book.title}"></td>
+                <td th:text="${book.author}"></td>
+                <td th:text="${book.stock}"></td>
+                <td class="text-center">
+                    <a th:href="@{/books/edit/{id}(id=${book.id})}" 
+                       class="btn btn-sm btn-primary">Modifier</a>
+                    <a th:href="@{/books/delete/{id}(id=${book.id})}" 
+                       class="btn btn-sm btn-danger"
+                       onclick="return confirm('Voulez-vous vraiment supprimer ce livre ?');">
+                       Supprimer
+                    </a>
+                </td>
+            </tr>
+        </tbody>
+    </table>
+
+    <!-- Bouton ajouter -->
+    <div class="text-center mt-3">
+        <a th:href="@{/books/new}" class="btn btn-success btn-lg">
+            ➕ Ajouter un nouveau livre
+        </a>
+    </div>
+
+</body>
+</html>

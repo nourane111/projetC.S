@@ -1,0 +1,51 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Ajouter ou Modifier un Livre</title>
+    <link rel="stylesheet" th:href="@{/css/style.css}">
+    <link rel="stylesheet" 
+          href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css">
+</head>
+<body class="container mt-4">
+	<div th:replace="fragments/navbar :: navbar"></div>
+	
+
+<h1 th:text="${book.id} != null ? 'Modifier un Livre' : 'Ajouter un Livre'"></h1>
+
+<form th:action="@{${book.id} != null ? '/books/update' : '/books/save'}"
+      th:object="${book}" method="post">
+
+    <input type="hidden" th:field="*{id}" />
+
+    <div class="mb-3">
+        <label for="title">Titre :</label>
+        <input type="text" id="title" th:field="*{title}" class="form-control" required/>
+    </div>
+
+    <div class="mb-3">
+        <label for="author">Auteur :</label>
+        <input type="text" id="author" th:field="*{author}" class="form-control" required/>
+    </div>
+
+    <div class="mb-3">
+        <label for="description">Description :</label>
+        <textarea id="description" th:field="*{description}" class="form-control"></textarea>
+    </div>
+
+    <div class="mb-3">
+        <label for="imageUrl">Image (URL) :</label>
+        <input type="text" id="imageUrl" th:field="*{imageUrl}" class="form-control"/>
+    </div>
+
+    <div class="mb-3">
+        <label for="stock">Stock :</label>
+        <input type="number" id="stock" th:field="*{stock}" class="form-control"/>
+    </div>
+
+    <button type="submit" class="btn btn-primary"
+            th:text="${book.id} != null ? 'Mettre à jour' : 'Enregistrer'">
+    </button>
+</form>
+
+</body>
+</html>
